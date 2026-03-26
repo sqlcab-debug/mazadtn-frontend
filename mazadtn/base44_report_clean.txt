@@ -1,0 +1,241 @@
+﻿C:\MazadTN\mazadtn-base44\mazadtn\functions\sendAlertEmails.ts:1 -> import { createClientFromRequest } from 'npm:@base44/sdk@0.8.20';
+C:\MazadTN\mazadtn-base44\mazadtn\functions\sendAlertEmails.ts:5 -> const base44 = createClientFromRequest(req);
+C:\MazadTN\mazadtn-base44\mazadtn\functions\sendAlertEmails.ts:12 -> const alerts = await base44.asServiceRole.entities.Alert.filter({ enabled: true });
+C:\MazadTN\mazadtn-base44\mazadtn\functions\sendAlertEmails.ts:18 -> const lots = await base44.asServiceRole.entities.Lot.filter({ status: 'active' });
+C:\MazadTN\mazadtn-base44\mazadtn\functions\sendAlertEmails.ts:21 -> const categories = await base44.asServiceRole.entities.Category.list();
+C:\MazadTN\mazadtn-base44\mazadtn\functions\sendAlertEmails.ts:126 -> <a href="https://mazadtn.base44.app/Catalogue"
+C:\MazadTN\mazadtn-base44\mazadtn\functions\sendAlertEmails.ts:135 -> Pour gérer vos alertes, rendez-vous dans <a href="https://mazadtn.base44.app/Profile" style="color:#1d4ed8;">Mon Profil → Alertes</a>.
+C:\MazadTN\mazadtn-base44\mazadtn\functions\sendAlertEmails.ts:142 -> await base44.asServiceRole.integrations.Core.SendEmail({
+C:\MazadTN\mazadtn-base44\mazadtn\src\api\base44Client.js:1 -> import { createClient } from '@base44/sdk';
+C:\MazadTN\mazadtn-base44\mazadtn\src\api\base44Client.js:7 -> export const base44 = createClient({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\ActivityLogViewer.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\ActivityLogViewer.jsx:55 -> const data = await base44.entities.ActivityLog.list("-created_date", 200);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\CategoryManager.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\CategoryManager.jsx:18 -> const data = await base44.entities.Category.list("order", 100);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\CategoryManager.jsx:26 -> await base44.entities.Category.create({ name: newName.trim(), slug, order: categories.length, disabled: false });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\CategoryManager.jsx:34 -> await base44.entities.Category.update(cat.id, { disabled: !cat.disabled });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\CategoryManager.jsx:41 -> await base44.entities.Category.delete(id);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\FeaturedManager.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\FeaturedManager.jsx:19 -> base44.entities.Lot.filter({ status: "active" }, "-created_date", 200),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\FeaturedManager.jsx:20 -> base44.entities.Category.list("order", 100),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\FeaturedManager.jsx:30 -> await base44.entities.Lot.update(lot.id, { featured: newVal });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\FeaturedManager.jsx:42 -> await base44.entities.Lot.update(lot.id, { featured_category_ids: newIds });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\InvoiceEmailSender.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\InvoiceEmailSender.jsx:157 -> await base44.integrations.Core.SendEmail({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\LotManager.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\LotManager.jsx:52 -> base44.entities.Lot.list("-created_date", 200),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\LotManager.jsx:53 -> base44.entities.Category.list("order", 100),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\LotManager.jsx:95 -> const { file_url } = await base44.integrations.Core.UploadFile({ file });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\LotManager.jsx:119 -> await base44.entities.Lot.update(editingLot.id, data);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\LotManager.jsx:123 -> const created = await base44.entities.Lot.create(data);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\LotManager.jsx:135 -> await base44.entities.Lot.delete(id);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\LotManager.jsx:143 -> await base44.entities.Lot.update(lot.id, { featured: newVal });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\LotManager.jsx:149 -> await base44.entities.Lot.update(lot.id, { status });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\MaintenanceToggle.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\MaintenanceToggle.jsx:18 -> const settings = await base44.entities.AppSettings.filter({ key: "maintenance_mode" });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\MaintenanceToggle.jsx:30 -> await base44.entities.AppSettings.update(settingId, { value: newValue ? "true" : "false" });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\MaintenanceToggle.jsx:32 -> const created = await base44.entities.AppSettings.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\PaymentManager.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\PaymentManager.jsx:25 -> base44.entities.Payment.list("-created_date", 100),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\PaymentManager.jsx:26 -> base44.entities.Lot.list("-created_date", 200),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\PaymentManager.jsx:36 -> await base44.entities.Payment.update(payment.id, { status: newStatus });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\PaymentManager.jsx:39 -> await base44.entities.Lot.update(payment.lot_id, { payment_status: newStatus === "paid" ? "paid" : newStatus === "refunded" ? "refunded" : "pending" });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\PaymentManager.jsx:44 -> await base44.entities.Notification.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\PaymentManager.jsx:54 -> await base44.entities.Notification.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\ProxyBidToggle.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\ProxyBidToggle.jsx:16 -> const settings = await base44.entities.AppSettings.filter({ key: "proxy_bid_enabled" });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\ProxyBidToggle.jsx:28 -> await base44.entities.AppSettings.update(settingId, { value: newValue ? "true" : "false" });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\ProxyBidToggle.jsx:30 -> const created = await base44.entities.AppSettings.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\RolePermissionManager.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\RolePermissionManager.jsx:28 -> const allRoles = await base44.entities.Role.list("-created_date", 100);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\RolePermissionManager.jsx:47 -> await base44.entities.Role.update(editingRole.id, {
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\RolePermissionManager.jsx:56 -> await base44.entities.Role.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\RolePermissionManager.jsx:75 -> await base44.entities.Role.delete(role.id);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\SellerManager.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\SellerManager.jsx:29 -> const all = await base44.entities.User.list("-created_date", 200);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\SellerManager.jsx:60 -> await base44.users.inviteUser(form.email, form.role);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\SellerManager.jsx:71 -> await base44.entities.User.update(editingSeller.id, updates);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\SellerManager.jsx:80 -> await base44.entities.User.update(seller.id, { disabled: newVal });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\UserManager.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\UserManager.jsx:47 -> const allUsers = await base44.entities.User.list("-created_date", 300);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\UserManager.jsx:54 -> await base44.entities.User.update(user.id, { disabled: newVal });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\UserManager.jsx:61 -> await base44.entities.User.delete(user.id);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\UserManager.jsx:67 -> await base44.entities.User.update(user.id, { role: newRole });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\UserManager.jsx:75 -> await base44.entities.User.update(user.id, { secondary_roles: updated });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\UserManager.jsx:82 -> await base44.entities.User.update(user.id, { secondary_roles: updated });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\UserManager.jsx:129 -> await base44.users.inviteUser(userData.email, userData.role);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\admin\UserManager.jsx:147 -> await base44.entities.User.update(editingUser.id, {
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\AISummary.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\AISummary.jsx:17 -> const result = await base44.integrations.Core.InvokeLLM({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\AuctionCloser.jsx:7 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\AuctionCloser.jsx:12 -> const activeLots = await base44.entities.Lot.filter({ status: "active" }, "-end_date", 50);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\AuctionCloser.jsx:18 -> const bids = await base44.entities.Bid.filter({ lot_id: lot.id }, "-amount", 20);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\AuctionCloser.jsx:30 -> activeBids.map((b) => base44.entities.Bid.update(b.id, { status: "cancelled" }))
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\AuctionCloser.jsx:32 -> await base44.entities.Lot.update(lot.id, { status: "unsold" });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\AuctionCloser.jsx:34 -> await base44.entities.Notification.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\AuctionCloser.jsx:44 -> await base44.entities.Bid.update(winner.id, { status: "won" });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\AuctionCloser.jsx:50 -> .map((b) => base44.entities.Bid.update(b.id, { status: "outbid" }))
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\AuctionCloser.jsx:54 -> await base44.entities.Lot.update(lot.id, { status: "closed" });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\AuctionCloser.jsx:57 -> await base44.entities.Notification.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\AuctionCloser.jsx:78 -> await base44.entities.Lot.update(lot.id, { status: "closed" });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\NotificationBell.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\NotificationBell.jsx:23 -> const unsub = base44.entities.Notification.subscribe((event) => {
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\NotificationBell.jsx:40 -> const data = await base44.entities.Notification.filter(
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\NotificationBell.jsx:50 -> await Promise.all(unread.map((n) => base44.entities.Notification.update(n.id, { read: true })));
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\NotificationBell.jsx:55 -> await base44.entities.Notification.delete(id);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\TermsGate.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\TermsGate.jsx:83 -> base44.auth.me().then((u) => {
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\TermsGate.jsx:96 -> await base44.auth.updateMe({ terms_accepted: true, terms_accepted_date: new Date().toISOString() });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\common\TermsGate.jsx:101 -> await base44.auth.logout();
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetActiveLots.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetActiveLots.jsx:21 -> base44.entities.Lot.filter({ status: "active" }, "-bid_count", 5).then(data => {
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetAdminStats.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetAdminStats.jsx:11 -> base44.entities.Lot.list("-created_date", 200),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetAdminStats.jsx:12 -> base44.entities.Bid.list("-created_date", 200),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetAdminStats.jsx:13 -> base44.entities.User.list(),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetAdminStats.jsx:14 -> base44.entities.Payment.list("-created_date", 200),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetFavorites.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetFavorites.jsx:14 -> const favs = await base44.entities.Favorite.filter({ user_email: user.email }, "-created_date", 5);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetFavorites.jsx:17 -> const lotsData = await Promise.all(lotIds.map(id => base44.entities.Lot.filter({ id })));
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetMyBids.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetMyBids.jsx:15 -> const myBids = await base44.entities.Bid.filter({ bidder_email: user.email }, "-created_date", 5);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetMyBids.jsx:18 -> const lotsData = await Promise.all(lotIds.map(id => base44.entities.Lot.filter({ id })));
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetNotifications.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetNotifications.jsx:15 -> base44.entities.Notification.filter({ user_email: user.email }, "-created_date", 5).then(data => {
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetStats.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetStats.jsx:12 -> base44.entities.Bid.filter({ bidder_email: user.email }),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetStats.jsx:13 -> base44.entities.Favorite.filter({ user_email: user.email }),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\dashboard\WidgetStats.jsx:14 -> base44.entities.Payment.filter({ buyer_email: user.email }),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\home\AIRecommendations.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\home\AIRecommendations.jsx:20 -> base44.entities.Bid.filter({ bidder_email: user.email }, "-created_date", 20),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\home\AIRecommendations.jsx:21 -> Promise.all(favorites.slice(0, 10).map(f => base44.entities.Lot.filter({ id: f.lot_id }))),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\home\AIRecommendations.jsx:22 -> base44.entities.Lot.filter({ status: "active" }, "-created_date", 50),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\home\AIRecommendations.jsx:26 -> const bidLots = await Promise.all(bidLotIds.slice(0, 10).map(id => base44.entities.Lot.filter({ id })));
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\home\AIRecommendations.jsx:40 -> const result = await base44.integrations.Core.InvokeLLM({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\BidPanel.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\BidPanel.jsx:34 -> const topBids = await base44.entities.Bid.filter({ lot_id: lot.id, status: "active" }, "-amount", 1);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\BidPanel.jsx:47 -> const wonBids = await base44.entities.Bid.filter({ bidder_email: user.email, status: "won" }, "-created_date", 50);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\BidPanel.jsx:51 -> const payments = await base44.entities.Payment.filter({ buyer_email: user.email }, "-created_date", 50);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\BidPanel.jsx:59 -> const lotData = await base44.entities.Lot.filter({ id: bid.lot_id }, "-created_date", 1);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\BidPanel.jsx:70 -> if (!user) { base44.auth.redirectToLogin(); return; }
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\BidPanel.jsx:80 -> const existingBids = await base44.entities.Bid.filter({ lot_id: lot.id, status: "active" });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\BidPanel.jsx:83 -> await Promise.all(existingBids.map((b) => base44.entities.Bid.update(b.id, { status: "outbid" })));
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\BidPanel.jsx:85 -> const newBid = await base44.entities.Bid.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\BidPanel.jsx:108 -> await base44.entities.Lot.update(lot.id, updatedLot);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\BidPanel.jsx:112 -> await base44.entities.Notification.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\BidPanel.jsx:122 -> const proxies = await base44.entities.ProxyBid.filter({ lot_id: lot.id, bidder_email: currentWinner.bidder_email, active: true }, "-created_date", 1);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\BidPanel.jsx:128 -> await base44.entities.Bid.update(newBid.id, { status: "outbid" });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\BidPanel.jsx:129 -> const proxyBid = await base44.entities.Bid.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\BidPanel.jsx:136 -> await base44.entities.Lot.update(lot.id, { current_price: proxyAmount, bid_count: (lot.bid_count || 0) + 2, end_date: newEndDate });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\BidPanel.jsx:138 -> await base44.entities.Notification.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\BidPanel.jsx:223 -> onClick={() => base44.auth.redirectToLogin()}
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\BidPanel.jsx:229 -> onClick={() => base44.auth.redirectToLogin()}
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\ProxyBidPanel.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\ProxyBidPanel.jsx:24 -> const settings = await base44.entities.AppSettings.filter({ key: "proxy_bid_enabled" });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\ProxyBidPanel.jsx:31 -> const results = await base44.entities.ProxyBid.filter({ lot_id: lot.id, bidder_email: user.email, active: true }, "-created_date", 1);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\ProxyBidPanel.jsx:45 -> await base44.entities.ProxyBid.update(existing.id, { max_amount: amount });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\ProxyBidPanel.jsx:47 -> await base44.entities.ProxyBid.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\lots\ProxyBidPanel.jsx:65 -> await base44.entities.ProxyBid.update(existing.id, { active: false });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\messaging\MessageThread.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\messaging\MessageThread.jsx:34 -> const unsubscribe = base44.entities.Message.subscribe((event) => {
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\messaging\MessageThread.jsx:52 -> const msgs = await base44.entities.Message.filter({ conversation_id: conversation.id }, "created_date", 200);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\messaging\MessageThread.jsx:59 -> await base44.entities.Conversation.update(conversation.id, { unread_admin: false });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\messaging\MessageThread.jsx:62 -> await base44.entities.Conversation.update(conversation.id, { unread_user: false });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\messaging\MessageThread.jsx:73 -> await base44.entities.Message.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\messaging\MessageThread.jsx:81 -> await base44.entities.Conversation.update(conversation.id, {
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\messaging\MessageThread.jsx:94 -> await base44.entities.Conversation.update(conversation.id, { status });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\messaging\NewConversationModal.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\messaging\NewConversationModal.jsx:28 -> const conv = await base44.entities.Conversation.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\messaging\NewConversationModal.jsx:42 -> await base44.entities.Message.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\profile\MyBidsSection.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\profile\MyBidsSection.jsx:45 -> base44.entities.Bid.filter({ bidder_email: user.email }, "-created_date", 100),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\profile\MyBidsSection.jsx:46 -> base44.entities.Lot.list("-created_date", 300),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\profile\MyBidsSection.jsx:47 -> base44.entities.Favorite.filter({ user_email: user.email }),
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\profile\MyBidsSection.jsx:77 -> const existingBids = await base44.entities.Bid.filter({ lot_id: lotId, status: "active" });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\profile\MyBidsSection.jsx:79 -> await Promise.all(existingBids.map((b) => base44.entities.Bid.update(b.id, { status: "outbid" })));
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\profile\MyBidsSection.jsx:81 -> const newBid = await base44.entities.Bid.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\profile\MyBidsSection.jsx:88 -> await base44.entities.Lot.update(lotId, {
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\profile\MyBidsSection.jsx:95 -> await base44.entities.Notification.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\seller\ImportLotsModal.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\seller\ImportLotsModal.jsx:151 -> await base44.entities.Lot.create(lot);
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\seller\TaxCardExtractor.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\seller\TaxCardExtractor.jsx:45 -> const { file_url } = await base44.integrations.Core.UploadFile({ file });
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\seller\TaxCardExtractor.jsx:49 -> const result = await base44.integrations.Core.ExtractDataFromUploadedFile({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\utils\logActivity.jsx:1 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\utils\logActivity.jsx:5 -> await base44.entities.ActivityLog.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\utils\sendInvoiceEmail.jsx:1 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\components\utils\sendInvoiceEmail.jsx:105 -> await base44.integrations.Core.SendEmail({
+C:\MazadTN\mazadtn-base44\mazadtn\src\lib\app-params.js:13 -> const storageKey = `base44_${toSnakeCase(paramName)}`;
+C:\MazadTN\mazadtn-base44\mazadtn\src\lib\app-params.js:39 -> storage.removeItem('base44_access_token');
+C:\MazadTN\mazadtn-base44\mazadtn\src\lib\app-params.js:43 -> appId: getAppParamValue("app_id", { defaultValue: import.meta.env.VITE_BASE44_APP_ID }),
+C:\MazadTN\mazadtn-base44\mazadtn\src\lib\app-params.js:46 -> functionsVersion: getAppParamValue("functions_version", { defaultValue: import.meta.env.VITE_BASE44_FUNCTIONS_VERSION }),
+C:\MazadTN\mazadtn-base44\mazadtn\src\lib\app-params.js:47 -> appBaseUrl: getAppParamValue("app_base_url", { defaultValue: import.meta.env.VITE_BASE44_APP_BASE_URL }),
+C:\MazadTN\mazadtn-base44\mazadtn\src\lib\PageNotFound.jsx:1 -> import { base44 } from '@/api/base44Client';
+C:\MazadTN\mazadtn-base44\mazadtn\src\lib\PageNotFound.jsx:12 -> const user = await base44.auth.me();
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Dashboard.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Dashboard.jsx:62 -> const u = await base44.auth.me().catch(() => null);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Dashboard.jsx:65 -> const prefs = await base44.entities.DashboardPreference.filter({ user_email: u.email });
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Dashboard.jsx:79 -> await base44.entities.DashboardPreference.update(prefId, { widgets });
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Dashboard.jsx:81 -> const created = await base44.entities.DashboardPreference.create({ user_email: user.email, widgets });
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Favorites.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Favorites.jsx:18 -> const userData = await base44.auth.me().catch(() => null);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Favorites.jsx:20 -> base44.auth.redirectToLogin();
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Favorites.jsx:24 -> const favs = await base44.entities.Favorite.filter({ user_email: userData.email });
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Favorites.jsx:28 -> const allLots = await base44.entities.Lot.list("-created_date", 50);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Favorites.jsx:38 -> await base44.entities.Favorite.delete(existing.id);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Maintenance.jsx:10 -> src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/699f74f591efb08b84606297/f28a6d56f_41872.jpg"
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Messages.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Messages.jsx:21 -> base44.auth.me().then((u) => {
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Messages.jsx:22 -> if (!u) { base44.auth.redirectToLogin(); return; }
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Messages.jsx:24 -> }).catch(() => base44.auth.redirectToLogin());
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Messages.jsx:39 -> convos = await base44.entities.Conversation.list("-last_message_date", 200);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Messages.jsx:41 -> convos = await base44.entities.Conversation.filter({ user_email: user.email }, "-last_message_date", 100);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\MyBids.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\MyBids.jsx:23 -> const user = await base44.auth.me().catch(() => null);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\MyBids.jsx:24 -> if (!user) { base44.auth.redirectToLogin(); return; }
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\MyBids.jsx:27 -> base44.entities.Bid.filter({ bidder_email: user.email }, "-created_date", 100),
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\MyBids.jsx:28 -> base44.entities.Lot.list("-created_date", 200),
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\MyBids.jsx:29 -> base44.entities.Payment.filter({ buyer_email: user.email }, "-created_date", 100),
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Payment.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Payment.jsx:98 -> const u = await base44.auth.me().catch(() => null);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Payment.jsx:99 -> if (!u) { base44.auth.redirectToLogin(); return; }
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Payment.jsx:103 -> base44.entities.Lot.filter({ id: lotId }),
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Payment.jsx:104 -> bidId ? base44.entities.Bid.filter({ id: bidId }) : Promise.resolve([]),
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Payment.jsx:112 -> const payments = await base44.entities.Payment.filter({ lot_id: lotId, buyer_email: u.email });
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Payment.jsx:131 -> const payment = await base44.entities.Payment.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Payment.jsx:146 -> await base44.entities.Lot.update(lot.id, { payment_status: "pending" });
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Payment.jsx:148 -> await base44.entities.Notification.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Profile.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Profile.jsx:33 -> const userData = await base44.auth.me();
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Profile.jsx:44 -> const profiles = await base44.entities.UserProfile.filter({ user_email: user.email });
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Profile.jsx:52 -> queryFn: () => base44.entities.Category.list(),
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Profile.jsx:59 -> return await base44.entities.Alert.filter({ user_email: user.email });
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Profile.jsx:68 -> return await base44.entities.Payment.filter({ buyer_email: user.email });
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Profile.jsx:77 -> return await base44.entities.Bid.filter({ bidder_email: user.email, status: "won" });
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Profile.jsx:87 -> const lots = await Promise.all(lotIds.map(id => base44.entities.Lot.read(id).catch(() => null)));
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Profile.jsx:97 -> return await base44.entities.Notification.filter({ user_email: user.email });
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Profile.jsx:111 -> return await base44.entities.UserProfile.update(userProfile.id, data);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Profile.jsx:113 -> return await base44.entities.UserProfile.create({ user_email: user.email, ...data });
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Profile.jsx:123 -> const fileUrl = await base44.integrations.Core.UploadFile({ file });
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Profile.jsx:129 -> await base44.entities.UserProfile.update(userProfile.id, updateData);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Profile.jsx:131 -> await base44.entities.UserProfile.create({ user_email: user.email, ...updateData });
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Profile.jsx:139 -> return await base44.entities.Alert.create({
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Profile.jsx:151 -> mutationFn: (alertId) => base44.entities.Alert.delete(alertId),
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Sellers.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\Sellers.jsx:39 -> base44.entities.Lot.filter({ status: "active" }).then((data) => {
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\SellerSpace.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\SellerSpace.jsx:36 -> const userData = await base44.auth.me().catch(() => null);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\SellerSpace.jsx:37 -> if (!userData) { base44.auth.redirectToLogin(); return; }
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\SellerSpace.jsx:44 -> const lotsData = await base44.entities.Lot.filter({ created_by: userData.email }, "-created_date", 100);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\SellerSpace.jsx:80 -> const { file_url } = await base44.integrations.Core.UploadFile({ file });
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\SellerSpace.jsx:101 -> await base44.entities.Lot.update(editingLot.id, data);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\SellerSpace.jsx:104 -> await base44.entities.Lot.create(data);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\SellerSpace.jsx:108 -> const lotsData = await base44.entities.Lot.filter({ created_by: user.email }, "-created_date", 100);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\SellerSpace.jsx:114 -> await base44.entities.Lot.delete(id);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\SellerSpace.jsx:231 -> const lotsData = await base44.entities.Lot.filter({ created_by: user.email }, "-created_date", 100);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\SupervisorSpace.jsx:2 -> import { base44 } from "@/api/base44Client";
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\SupervisorSpace.jsx:26 -> const userData = await base44.auth.me().catch(() => null);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\SupervisorSpace.jsx:27 -> if (!userData) { base44.auth.redirectToLogin(); return; }
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\SupervisorSpace.jsx:38 -> const all = await base44.entities.Lot.list("-created_date", 200);
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\SupervisorSpace.jsx:43 -> await base44.entities.Lot.update(lot.id, { status: "active" });
+C:\MazadTN\mazadtn-base44\mazadtn\src\pages\SupervisorSpace.jsx:50 -> await base44.entities.Lot.update(lot.id, { status: "cancelled" });
